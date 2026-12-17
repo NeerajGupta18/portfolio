@@ -91,7 +91,7 @@ function useChapterScroll(onActive: (i: number) => void) {
 function Section({ id, side, children, wide }: { id: string; side: "left" | "right" | "center"; children: ReactNode; wide?: boolean }) {
   const align = side === "left" ? "md:justify-start" : side === "right" ? "md:justify-end" : "md:justify-center";
   return (
-    <section id={id} className={`relative z-10 min-h-svh flex items-end md:items-center justify-center ${align} px-4 md:px-12 lg:px-20 pt-[48svh] pb-16 md:py-28`}>
+    <section id={id} className={`relative z-10 min-h-svh flex items-end md:items-center justify-center ${align} px-4 md:px-12 lg:px-20 pt-[48svh] pb-16 md:pt-32 md:pb-28`}>
       <div className={`w-full ${wide ? "md:max-w-[640px]" : "md:max-w-[540px]"}`}>{children}</div>
     </section>
   );
@@ -150,7 +150,7 @@ export default function App() {
       </div>
 
       {/* Top bar */}
-      <header className="fixed top-0 inset-x-0 z-40 flex items-center justify-between px-4 md:px-8 py-4">
+      <header className="fixed top-0 inset-x-0 z-40 flex items-center justify-between px-4 md:px-8 py-3 bg-gradient-to-b from-ink via-ink/85 to-transparent backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,black_75%,transparent)]">
         <button onClick={() => go("hello")} className="flex items-center gap-2.5 group" aria-label="Back to top">
           <span className="size-9 rounded-xl bg-lime text-ink font-black grid place-items-center text-sm tracking-tighter group-hover:rotate-6 transition-transform">NG</span>
           <span className="hidden sm:block font-semibold text-white">Neeraj Gupta</span>
