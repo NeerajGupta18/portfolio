@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/data.ts","./src/main.tsx","./src/scene/CameraRig.tsx","./src/scene/Pieces.tsx","./src/scene/World.tsx","./src/scene/state.ts","./src/ui/QuickView.tsx","./src/ui/bits.tsx"],"version":"5.9.3"}
