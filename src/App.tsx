@@ -212,10 +212,12 @@ export default function App() {
               <p>So I build. Most of my projects start from a problem I've seen up close: contractors arguing over extra work, a message that lands wrong, a city's map with holes in it.</p>
             </Heading>
             <Reveal delay={150}>
-              <div className="grid grid-cols-2 gap-5 mt-7 pt-6 border-t border-white/10">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 mt-7 pt-6 border-t border-white/10">
                 <Stat value={education.cgpa} label="CGPA · class of 2027" />
-                <Stat value="6" label="apps live on the web" color="#38bdf8" />
+                <Stat value="10+" label="live deployments" color="#38bdf8" />
+                <Stat value="900+" label="tests in one ERP" color="#34d399" />
                 <Stat value="1" label="IEEE paper accepted" color="#c084fc" />
+                <Stat value="2" label="hackathons" color="#fb7185" />
                 <Stat value="2×" label="NPTEL Elite" color="#f5a524" />
               </div>
             </Reveal>
