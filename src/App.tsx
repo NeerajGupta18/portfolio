@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Mail, MapPin, Zap } from "lucide-react";
-import { agents, certs, chapters, education, foundations, products, profile, research, skills, work } from "./data";
+import { agents, certs, chapters, earlier, education, foundations, hackathons, products, profile, research, skills, work } from "./data";
 import { scroll } from "./scene/state";
 import { GitHubIcon, LinkedInIcon, ProjectCard, Reveal, Stat } from "./ui/bits";
 import { QuickView } from "./ui/QuickView";
@@ -294,6 +294,23 @@ export default function App() {
             <div className="flex flex-wrap gap-1.5 mt-6">
               {["Node.js", "Express", "React", "PostgreSQL", "Row Level Security", "JWT", "Razorpay", "Capacitor", "Render", "900+ tests"].map((s) => <span key={s} className="chip">{s}</span>)}
             </div>
+            <Reveal>
+              <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">Before that</div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 mt-1">
+                  <div className="text-white font-semibold">{earlier.role} · {earlier.company}</div>
+                  <div className="font-mono text-xs text-slate-400">{earlier.when} · {earlier.where}</div>
+                </div>
+                <ul className="mt-2 space-y-1.5">
+                  {earlier.points.map((pt) => (
+                    <li key={pt} className="flex gap-2.5 text-sm text-slate-300 leading-snug">
+                      <span className="mt-[6px] size-1.5 shrink-0 rounded-full bg-sky" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </Section>
 
@@ -346,12 +363,27 @@ export default function App() {
                 </Reveal>
               ))}
             </div>
+            <div className="mt-7 pt-6 border-t border-white/10">
+              <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">Hackathons</div>
+              <div className="mt-3 space-y-3">
+                {hackathons.map((h, i) => (
+                  <Reveal key={h.name} delay={i * 80}>
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                      <div className="text-white font-semibold">{h.name}</div>
+                      <div className="font-mono text-xs text-slate-400 mt-0.5">{h.round}</div>
+                      <div className="text-sm text-slate-300 mt-2"><span className="text-lime font-semibold">{h.project}</span> · {h.what}</div>
+                      <div className="flex flex-wrap gap-1.5 mt-2.5">{h.stack.map((x) => <span key={x} className="chip">{x}</span>)}</div>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
             <Reveal>
-              <div className="mt-7 pt-6 border-t border-white/10">
+              <div className="mt-7">
                 <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400">Education</div>
                 <div className="text-white font-semibold mt-1">{education.degree}</div>
                 <div className="text-sm text-slate-400">{education.school} · {education.when} · CGPA {education.cgpa}</div>
-                <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400 mt-5">Certificates &amp; events</div>
+                <div className="font-mono text-[11px] uppercase tracking-widest text-slate-400 mt-5">Certificates</div>
                 <ul className="mt-2 space-y-1">{certs.map((c) => <li key={c} className="text-sm text-slate-300">{c}</li>)}</ul>
               </div>
             </Reveal>

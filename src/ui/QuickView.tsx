@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { X, Mail, MapPin } from "lucide-react";
-import { agents, certs, education, foundations, products, profile, research, skills, work } from "../data";
+import { agents, certs, earlier, education, foundations, hackathons, products, profile, research, skills, work } from "../data";
 import { GitHubIcon, LinkedInIcon, LinkPills } from "./bits";
 
 /** A flat, one-screen summary for recruiters who want everything without the story. */
@@ -47,6 +47,12 @@ export function QuickView({ onClose }: { onClose: () => void }) {
           </div>
         ))}
 
+        <div className="mt-4 font-semibold text-white">{earlier.role} · {earlier.company}</div>
+        <div className="text-sm text-slate-400 font-mono">{earlier.when} · {earlier.where}</div>
+        <ul className="mt-1 space-y-1">
+          {earlier.points.map((p) => <li key={p} className="text-sm text-slate-300 pl-4 relative before:content-[''] before:absolute before:left-0 before:top-2 before:size-1.5 before:rounded-full before:bg-sky">{p}</li>)}
+        </ul>
+
         <H>Live products</H>
         <div className="space-y-4">
           {products.map((p) => (
@@ -73,6 +79,11 @@ export function QuickView({ onClose }: { onClose: () => void }) {
         <H>Research</H>
         {research.map((r) => (
           <div key={r.title} className="mb-2 text-sm"><span className="text-white">{r.title}</span> <span className="text-slate-400">· {r.venue} · {r.status}</span></div>
+        ))}
+
+        <H>Hackathons</H>
+        {hackathons.map((h) => (
+          <div key={h.name} className="mb-2 text-sm"><span className="text-white">{h.name}</span> <span className="text-slate-400">· {h.round} · built {h.project}</span></div>
         ))}
 
         <H>Education</H>

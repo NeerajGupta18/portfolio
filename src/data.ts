@@ -240,7 +240,7 @@ export const foundations: Project[] = [
     year: "2026",
     kind: "Data science",
     color: "#fcd34d",
-    story: "1,000 YouTube channels and 7,000 Facebook posts: what drives engagement, clustered and shown with PCA.",
+    story: "My Finlatics internship project: 1,000 YouTube channels and 7,000 Facebook posts, what drives engagement, clustered and shown with PCA.",
     points: [],
     stack: ["Pandas", "scikit-learn", "Seaborn"],
     links: [{ label: "Code", href: gh("social-media-analytics-ml") }],
@@ -299,6 +299,34 @@ export const research = [
   },
 ];
 
+export const earlier = {
+  company: "Finlatics",
+  role: "Data Science Intern",
+  when: "Jul 2025 – Aug 2025",
+  where: "Remote",
+  points: [
+    "End-to-end ML pipeline on 8,000+ real social media records: ingestion, EDA, feature engineering, training and insights",
+    "Built predictive models and K-Means engagement clusters; earned the Machine Learning and Data Science with Python certificates",
+  ],
+};
+
+export const hackathons = [
+  {
+    name: "Smart India Hackathon 2025",
+    round: "MIT-WPU internal round · team VedTech",
+    project: "ASHA Connect",
+    what: "Offline-first mobile health records for ASHA workers in low-internet villages: saves visits on the phone, syncs when the network returns, regional languages, OCR for old paper records.",
+    stack: ["Flutter", "SQLite", "FastAPI", "JWT", "MinIO"],
+  },
+  {
+    name: "Ignisia 24-Hour AI Hackathon 2026",
+    round: "National-level, online round · team CogniChain",
+    project: "ChainGuard AI",
+    what: "Ethical supply-chain risk scoring for small and mid-size companies: a risk score for every supplier, with the reasons behind it, to catch forced-labour and ESG risks hidden in Tier-2 and Tier-3 suppliers.",
+    stack: ["Python", "scikit-learn", "Random Forest", "Explainable AI", "Streamlit"],
+  },
+];
+
 export const education = {
   school: "MIT World Peace University, Pune",
   degree: "B.Tech, Computer Science & Engineering (AI & Data Science)",
@@ -310,8 +338,7 @@ export const certs = [
   "NPTEL · Natural Language Processing · Elite",
   "NPTEL · Big Data Computing · Elite + Silver",
   "Salesforce Trailhead · 5,000+ points",
-  "Finlatics · Machine Learning & Data Science with Python",
-  "Tata InnoVent-27 · team WayfinderZ (CoDrive, an agentic in-car voice co-pilot)",
+  "Finlatics · Machine Learning · Data Science with Python (Aug 2025)",
 ];
 
 export const skills: { group: string; items: string[] }[] = [
